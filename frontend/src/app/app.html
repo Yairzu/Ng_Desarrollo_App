@@ -1,0 +1,29 @@
+<nav class="bg-blue-600 text-white shadow-md">
+  <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+    
+    <h1 class="text-lg font-bold">
+      Desarrollo de app
+    </h1>
+
+    <div class="flex gap-6">
+      <a 
+        routerLink="/page1" 
+        routerLinkActive="border-b-2 border-white"
+        class="hover:text-gray-200 transition pb-1">
+        Page 1
+      </a>
+
+      <a 
+        routerLink="/page2" 
+        routerLinkActive="border-b-2 border-white"
+        class="hover:text-gray-200 transition pb-1">
+        Page 2
+      </a>
+    </div>
+
+  </div>
+</nav>
+
+<div class="max-w-5xl mx-auto mt-6 px-6">
+  <router-outlet />
+</div>

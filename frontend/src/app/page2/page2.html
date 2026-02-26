@@ -1,0 +1,71 @@
+<div class="max-w-md mx-auto p-6">
+
+    <h1 class="text-2xl font-bold mb-6 text-center text-blue-600">
+        Buscador Pokémon
+    </h1>
+
+    <div class="flex gap-2 mb-6">
+        <input type="text" [(ngModel)]="pokemonName" (keyup.enter)="buscarPokemon()" placeholder="Ej: pikachu"
+            class="border rounded-lg p-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+        <button type="button" (click)="buscarPokemon()"
+            class="bg-blue-500 hover:bg-blue-600 text-white px-4 rounded-lg transition">
+            Buscar
+        </button>
+    </div>
+
+    <div *ngIf="pokemon" class="bg-white shadow-lg rounded-xl p-6 border">
+
+        <h2 class="text-xl font-bold text-center capitalize mb-3">
+            {{ pokemon.name }}
+        </h2>
+
+        <img [src]="pokemon.sprites.other?.['official-artwork']?.front_default || pokemon.sprites.front_default"
+            alt="pokemon" class="mx-auto mb-4 w-40">
+
+        <div class="grid grid-cols-2 gap-2 text-sm mb-4">
+            <p><span class="font-semibold">ID:</span> {{ pokemon.id }}</p>
+            <p><span class="font-semibold">Altura:</span> {{ pokemon.height }}</p>
+            <p><span class="font-semibold">Peso:</span> {{ pokemon.weight}}</p>
+            <p><span class="font-semibold">Base XP:</span> {{ pokemon.base_experience }}</p>
+        </div>
+
+        <div class="mb-4">
+            <h3 class="font-semibold mb-1">Tipos</h3>
+            <div>
+                <span *ngFor="let t of pokemon.types"
+                    class="inline-block bg-gray-200 rounded-full px-3 py-1 mr-2 text-sm capitalize">
+                    {{ t.type.name }}
+                </span>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h3 class="font-semibold mb-1">Habilidades</h3>
+            <ul class="list-disc list-inside text-sm capitalize">
+                <li *ngFor="let a of pokemon.abilities | slice:0:5">
+                    {{ a.ability?.name }}
+                    <span *ngIf="a.is_hidden" class="text-xs text-red-500">
+                        (Oculta)
+                    </span>
+                </li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="font-semibold mb-2">Estadísticas</h3>
+            <div *ngFor="let s of pokemon.stats" class="mb-2">
+                <div class="flex justify-between text-xs capitalize">
+                    <span>{{ s.stat.name }}</span>
+                    <span>{{ s.base_stat }}</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-blue-500 h-2 rounded-full" [style.width.%]="s.base_stat > 100 ? 100 : s.base_stat">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

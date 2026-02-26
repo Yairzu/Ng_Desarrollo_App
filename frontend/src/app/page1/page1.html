@@ -1,0 +1,28 @@
+<div class="max-w-md mx-auto p-6">
+  <h1 class="text-2xl font-bold mb-6 text-center">Lista de Materias TO-DO</h1>
+  
+  <div class="flex gap-2 mb-6">
+    <input 
+      type="text" 
+      [(ngModel)]="materia" 
+      placeholder="Escribe una materia"
+      class="flex-1 px-4 py-2 border rounded"
+    >
+    <button 
+      type="button" 
+      (click)="addMateria()"
+      class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+    >
+      Agregar
+    </button>
+  </div>
+
+  <ul class="space-y-2">
+    <li *ngFor="let item of materias" class="p-3 bg-gray-100 border-l-4 border-blue-500 rounded">
+      {{item}}
+    </li>
+  </ul>
+  <button (click)="limpiarMaterias()" class="mt-6 px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">
+    Limpiar Materias
+  </button>
+</div>
